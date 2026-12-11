@@ -4,4 +4,4 @@ ENV RAILS_ENV=production BUNDLE_WITHOUT=development:test
 COPY Gemfile ./
 RUN bundle install
 COPY . .
-CMD ["sh", "-c", "bin/rails db:migrate && bundle exec puma -C config/puma.rb"]
+CMD ["sh", "-c", "ruby bin/rails db:migrate && bundle exec puma -C config/puma.rb"]
