@@ -1,0 +1,51 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Mahasiswa Universitas Prima</title>
+<style>
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:#f3f6f9;color:#14263d}
+header{background:#123a6b;color:#fff;border-bottom:6px solid #e8b21e;padding:24px 16px}
+header div,main{max-width:860px;margin:auto}header a{color:#fff}h1{margin:0;font-size:1.6rem}
+main{padding:20px 16px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+input,button{font:inherit;padding:10px;border:1px solid #9aabc0;border-radius:4px}
+button{background:#123a6b;color:#fff;cursor:pointer}.hapus{background:#fff;color:#a12622}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #dbe3ec}
+</style></head><body>
+<header><div><h1>Data Mahasiswa Universitas Prima</h1><a href="/api-docs/">Dokumentasi API</a></div></header>
+<main>
+<form id="f">
+<input name="nim" placeholder="NIM" aria-label="NIM" required>
+<input name="nama" placeholder="Nama lengkap" aria-label="Nama lengkap" required>
+<input name="prodi" placeholder="Program studi" aria-label="Program studi" required>
+<input name="angkatan" type="number" placeholder="Angkatan" aria-label="Angkatan" required>
+<button>Simpan data</button>
+</form>
+<p id="pesan" role="status">Memuat data…</p>
+<div class="scroll"><table><thead><tr><th>NIM</th><th>Nama</th><th>Program studi</th><th>Angkatan</th><th>Aksi</th></tr></thead><tbody id="isi"></tbody></table></div>
+</main>
+<script>
+const API="/api/mahasiswas",$=id=>document.getElementById(id);
+async function muat(info){
+  try{
+    const r=await fetch(API);if(!r.ok)throw 0;const data=await r.json();
+    $("isi").replaceChildren(...data.map(m=>{
+      const tr=document.createElement("tr");
+      for(const k of ["nim","nama","prodi","angkatan"])tr.insertCell().textContent=m[k];
+      const b=document.createElement("button");b.textContent="Hapus";b.className="hapus";
+      b.onclick=async()=>{
+        if(!confirm("Hapus data "+m.nama+"?"))return;
+        const d=await fetch(API+"/"+m.id,{method:"DELETE"});
+        muat(d.ok?"Data dihapus.":"Gagal menghapus data.");
+      };
+      tr.insertCell().append(b);return tr;
+    }));
+    $("pesan").textContent=info||(data.length?data.length+" mahasiswa":"Belum ada data. Isi formulir di atas.");
+  }catch{$("pesan").textContent="Gagal memuat data. Muat ulang halaman."}
+}
+$("f").onsubmit=async e=>{
+  e.preventDefault();
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mahasiswa:Object.fromEntries(new FormData(e.target))})});
+  if(r.ok){e.target.reset();muat("Data disimpan.")}
+  else{const j=await r.json().catch(()=>({}));$("pesan").textContent="Gagal menyimpan: "+(j.errors||["kesalahan server"]).join(", ")}
+};
+muat();
+</script></body></html>

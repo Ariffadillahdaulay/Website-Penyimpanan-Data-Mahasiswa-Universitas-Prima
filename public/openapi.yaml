@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info: { title: API Mahasiswa Universitas Prima, version: "1.0" }
+paths:
+  /api/mahasiswas:
+    get:
+      summary: Membaca semua mahasiswa
+      responses: { "200": { description: Daftar mahasiswa } }
+    post:
+      summary: Menambah mahasiswa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mahasiswa:
+                  type: object
+                  required: [nim, nama, prodi, angkatan]
+                  properties:
+                    nim: { type: string, example: "2201001" }
+                    nama: { type: string, example: Budi Santoso }
+                    prodi: { type: string, example: Teknik Informatika }
+                    angkatan: { type: integer, example: 2022 }
+      responses:
+        "201": { description: Data tersimpan }
+        "422": { description: Validasi gagal }
+  /api/mahasiswas/{id}:
+    delete:
+      summary: Menghapus mahasiswa
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Terhapus }
+        "404": { description: Tidak ditemukan }

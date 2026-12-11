@@ -1,0 +1,51 @@
+{
+ "info": {
+  "name": "API Mahasiswa",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://localhost:3000"
+  },
+  {
+   "key": "id",
+   "value": "1"
+  }
+ ],
+ "item": [
+  {
+   "name": "Baca data",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/mahasiswas",
+    "header": []
+   }
+  },
+  {
+   "name": "Tambah data",
+   "request": {
+    "method": "POST",
+    "url": "{{base_url}}/api/mahasiswas",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"mahasiswa\": {\"nim\": \"2201001\", \"nama\": \"Budi Santoso\", \"prodi\": \"Teknik Informatika\", \"angkatan\": 2022}}"
+    }
+   }
+  },
+  {
+   "name": "Hapus data",
+   "request": {
+    "method": "DELETE",
+    "url": "{{base_url}}/api/mahasiswas/{{id}}",
+    "header": []
+   }
+  }
+ ]
+}
