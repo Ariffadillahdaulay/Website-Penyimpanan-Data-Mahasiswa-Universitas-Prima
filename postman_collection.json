@@ -15,7 +15,7 @@
  ],
  "item": [
   {
-   "name": "Baca data",
+   "name": "Baca semua",
    "request": {
     "method": "GET",
     "url": "{{base_url}}/api/mahasiswas",
@@ -23,7 +23,23 @@
    }
   },
   {
-   "name": "Tambah data",
+   "name": "Cari (q)",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/mahasiswas?q=budi",
+    "header": []
+   }
+  },
+  {
+   "name": "Baca satu",
+   "request": {
+    "method": "GET",
+    "url": "{{base_url}}/api/mahasiswas/{{id}}",
+    "header": []
+   }
+  },
+  {
+   "name": "Tambah",
    "request": {
     "method": "POST",
     "url": "{{base_url}}/api/mahasiswas",
@@ -40,7 +56,24 @@
    }
   },
   {
-   "name": "Hapus data",
+   "name": "Ubah",
+   "request": {
+    "method": "PUT",
+    "url": "{{base_url}}/api/mahasiswas/{{id}}",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"mahasiswa\": {\"nama\": \"Budi Santoso, S.Kom\"}}"
+    }
+   }
+  },
+  {
+   "name": "Hapus",
    "request": {
     "method": "DELETE",
     "url": "{{base_url}}/api/mahasiswas/{{id}}",
