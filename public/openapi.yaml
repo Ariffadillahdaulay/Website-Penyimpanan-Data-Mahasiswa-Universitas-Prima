@@ -1,10 +1,28 @@
 openapi: 3.0.3
-info: { title: API Mahasiswa Universitas Prima, version: "1.0" }
+info:
+  title: API Mahasiswa Universitas Prima
+  version: "1.1"
+  description: API untuk membaca, menambah, mengubah, dan menghapus data mahasiswa.
 paths:
   /api/mahasiswas:
     get:
       summary: Membaca semua mahasiswa
-      responses: { "200": { description: Daftar mahasiswa } }
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Cari berdasarkan NIM, nama, atau program studi
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Daftar mahasiswa
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Mahasiswa"
     post:
       summary: Menambah mahasiswa
       requestBody:
@@ -12,24 +30,112 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                mahasiswa:
-                  type: object
-                  required: [nim, nama, prodi, angkatan]
-                  properties:
-                    nim: { type: string, example: "2201001" }
-                    nama: { type: string, example: Budi Santoso }
-                    prodi: { type: string, example: Teknik Informatika }
-                    angkatan: { type: integer, example: 2022 }
+              $ref: "#/components/schemas/MahasiswaInput"
       responses:
-        "201": { description: Data tersimpan }
-        "422": { description: Validasi gagal }
+        "201":
+          description: Data tersimpan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mahasiswa"
+        "400":
+          $ref: "#/components/responses/Error"
+        "422":
+          $ref: "#/components/responses/Error"
   /api/mahasiswas/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Membaca satu mahasiswa
+      responses:
+        "200":
+          description: Data mahasiswa
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mahasiswa"
+        "404":
+          $ref: "#/components/responses/Error"
+    put:
+      summary: Mengubah mahasiswa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MahasiswaInput"
+      responses:
+        "200":
+          description: Data diperbarui
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mahasiswa"
+        "404":
+          $ref: "#/components/responses/Error"
+        "422":
+          $ref: "#/components/responses/Error"
     delete:
       summary: Menghapus mahasiswa
-      parameters:
-        - { name: id, in: path, required: true, schema: { type: integer } }
       responses:
-        "204": { description: Terhapus }
-        "404": { description: Tidak ditemukan }
+        "204":
+          description: Terhapus
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+components:
+  responses:
+    Error:
+      description: Pesan kesalahan
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              errors:
+                type: array
+                items:
+                  type: string
+  schemas:
+    Mahasiswa:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nim:
+          type: string
+          example: "2201001"
+        nama:
+          type: string
+          example: Budi Santoso
+        prodi:
+          type: string
+          example: Teknik Informatika
+        angkatan:
+          type: integer
+          example: 2022
+    MahasiswaInput:
+      type: object
+      properties:
+        mahasiswa:
+          type: object
+          required: [nim, nama, prodi, angkatan]
+          properties:
+            nim:
+              type: string
+              example: "2201001"
+            nama:
+              type: string
+              example: Budi Santoso
+            prodi:
+              type: string
+              example: Teknik Informatika
+            angkatan:
+              type: integer
+              example: 2022
